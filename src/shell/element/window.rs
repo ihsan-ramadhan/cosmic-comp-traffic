@@ -1106,8 +1106,12 @@ impl Decorations<CosmicWindowInternal, Message> for DefaultDecorations {
             Some(Message::Close),
         ));
 
+        let lights_width = (LIGHT_SIZE + 2.0 * LIGHT_HIT_PADDING as f32) * lights.len() as f32
+            + LIGHT_SPACING as f32 * lights.len().saturating_sub(1) as f32;
+
         let header = widget::container(
-            widget::row::with_capacity(2)
+            widget::row::with_capacity(3)
+                .push(widget::Space::new().width(Length::Fixed(lights_width)))
                 .push(
                     widget::container(
                         text::heading(title)

@@ -290,7 +290,7 @@ diff --git a/src/shell/element/window.rs b/src/shell/element/window.rs
              Message::Minimize => {
                  if let Some(surface) = self.window.wl_surface().map(Cow::into_owned) {
                      loop_handle.insert_idle(move |state| {
-@@ -844,29 +879,269 @@
+@@ -844,29 +879,273 @@
  #[derive(Debug)]
  pub struct DefaultDecorations;
  
@@ -532,8 +532,12 @@ diff --git a/src/shell/element/window.rs b/src/shell/element/window.rs
 +            Some(Message::Close),
 +        ));
 +
++        let lights_width = (LIGHT_SIZE + 2.0 * LIGHT_HIT_PADDING as f32) * lights.len() as f32
++            + LIGHT_SPACING as f32 * lights.len().saturating_sub(1) as f32;
++
 +        let header = widget::container(
-+            widget::row::with_capacity(2)
++            widget::row::with_capacity(3)
++                .push(widget::Space::new().width(Length::Fixed(lights_width)))
 +                .push(
 +                    widget::container(
 +                        text::heading(title)
