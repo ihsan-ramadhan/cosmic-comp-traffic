@@ -244,7 +244,7 @@ index 75502106..37c501e4 100644
          let (mut geo, bg_divider) = self.0.with_program(|p| {
              (
                  SpaceElement::geometry(&p.window).to_f64(),
-@@ -844,29 +858,264 @@ impl Program for CosmicWindowInternal {
+@@ -844,29 +858,268 @@ impl Program for CosmicWindowInternal {
  #[derive(Debug)]
  pub struct DefaultDecorations;
  
@@ -481,8 +481,12 @@ index 75502106..37c501e4 100644
 +            Some(Message::Close),
 +        ));
 +
++        let lights_width = LIGHT_SIZE * lights.len() as f32
++            + LIGHT_SPACING as f32 * lights.len().saturating_sub(1) as f32;
++
 +        let header = widget::container(
-+            widget::row::with_capacity(2)
++            widget::row::with_capacity(3)
++                .push(widget::Space::new().width(Length::Fixed(lights_width)))
 +                .push(
 +                    widget::container(
 +                        text::heading(title)
