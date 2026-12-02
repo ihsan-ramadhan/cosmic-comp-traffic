@@ -1,10 +1,9 @@
 name: Build
 
 on:
-  push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
+  # the full Nix build is slow and only useful before a release, so it is
+  # manual now; the Arch package job covers ordinary pushes
+  workflow_dispatch:
 
 jobs:
   build:
