@@ -555,8 +555,8 @@ jobs:
 
   publish:
     name: Publish release - ${{ matrix.tag }}
-    needs: [discover, build-arch, build-rpm]
-    if: needs.discover.outputs.count != '0'
+    needs: [discover, build-arch]
+    if: needs.discover.outputs.count != '0' && needs.build-arch.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
