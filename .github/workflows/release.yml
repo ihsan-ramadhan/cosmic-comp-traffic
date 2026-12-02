@@ -374,7 +374,8 @@ jobs:
   build-rpm:
     name: Fedora RPM - ${{ matrix.tag }}
     needs: discover
-    if: needs.discover.outputs.count != '0'
+    # Arch is the only target this fork ships; enable with a repo variable
+    if: needs.discover.outputs.count != '0' && vars.BUILD_RPM == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     container:
@@ -588,6 +589,8 @@ jobs:
           path: arch-artifacts/
 
       - name: Download RPM artifacts
+        if: vars.BUILD_RPM == 'true'
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: rpm-packages-${{ matrix.tag }}
